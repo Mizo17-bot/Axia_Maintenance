@@ -1,0 +1,17 @@
+# .NET
+**/bin/
+**/obj/
+**/.vs/
+*.user
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/node_modules/
+
+# Env
+**/.env*.local
+
+# Config locale (copie personnelle, non versionnée)
+**/appsettings.Local.json
+**/appsettings.*.local.json

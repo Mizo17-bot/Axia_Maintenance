@@ -1,0 +1,12 @@
+Exemples de chaînes de connexion MongoDB (à copier dans appsettings.json → ConnectionStrings:MongoDB).
+
+Développement local (MongoDB sur la machine, port par défaut) :
+  mongodb://localhost:27017
+
+Avec authentification locale :
+  mongodb://utilisateur:motdepasse@localhost:27017
+
+MongoDB Atlas (cloud) :
+  mongodb+srv://UTILISATEUR:MOTDEPASSE@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+
+Remplacez UTILISATEUR, MOTDEPASSE et l’hôte par vos valeurs. Ne commitez jamais de vrais mots de passe.
