@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4faf9;
+  --foreground: #0f172a;
+  --axia-primary: #0d9488;
+  --axia-primary-hover: #0f766e;
+  --axia-accent: #d97706;
+  --axia-ink: #0f172a;
+  --axia-muted: #64748b;
+  --axia-card: #ffffff;
+  --axia-border: #ccfbf1;
 }
 
 @theme inline {
@@ -14,13 +21,71 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0c1210;
+    --foreground: #ecfdf5;
+    --axia-primary: #2dd4bf;
+    --axia-primary-hover: #5eead4;
+    --axia-accent: #fbbf24;
+    --axia-ink: #ecfdf5;
+    --axia-muted: #94a3b8;
+    --axia-card: #13221f;
+    --axia-border: #134e4a;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Entrée de page (voir app/template.tsx) */
+@keyframes axia-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.axia-page-enter {
+  animation: axia-page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Transitions de base pour éléments interactifs sans classe dédiée */
+@layer base {
+  a {
+    transition-property: color, background-color, border-color, text-decoration-color, opacity, box-shadow,
+      transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  button {
+    transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
